@@ -1,0 +1,4 @@
+aung thu khant,Aung Thu Khant,20,KE
+002,Min Thu Kha,20,BIS
+003,Min Zin Ko,20,SE
+001,Zarni Htun,20,BIS

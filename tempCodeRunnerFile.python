@@ -1,0 +1,15 @@
+#Exercise 2
+import sqlite3
+conn = sqlite3.connect("sales.db")
+cursor = conn.cursor()
+def category_search():
+    category = input("Enter Category: ")
+
+    cursor.execute(""" SELECT * FROM products
+        WHERE category LIKE ?
+
+    """, ("%" + category + "%,"))
+    rows = cursor.fetchall()
+
+    for row in rows:
+        print(row)

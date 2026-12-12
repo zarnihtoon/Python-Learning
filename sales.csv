@@ -1,0 +1,6 @@
+Product_ID,Product,Category,Quantity,Price
+101,Laptop,Electronics,5,800.0
+102,Phone,Electronics,10,400.0
+103,Mouse,Accessories,20,15.0
+104,Keyboard,Accessories,15,30.0
+105,Monitor,Electronics,8,200.0

@@ -1,0 +1,85 @@
+#exercise 1 - ans
+#Day 22 - Student Marks Analysis Project
+import pandas as pd
+data = { 
+    "Student ID" : [101, 102, 103, 104, 105, 106],
+    "Name" : ["Zarni", "Aung Aung", "Su Su", "Mg Mg", "Hla Hla", "Kyaw Kyaw"],
+    "Major" : ["BIS", "SE", "KE", "BIS", "SE", "BIS"],
+    "Marks" : [85, 70, 92, 55, 78, 95]
+}
+df = pd.DataFrame(data)
+print(df)
+
+average = df["Marks"].mean()
+print("Average Marks:", average)
+print("Average Marks with two decimal place:",round(average,2))
+
+highest = df["Marks"].max()
+lowest = df["Marks"].min()
+
+print("Highest Marks: ", highest)
+print("Lowest Marks: ", lowest)
+
+top_student = df.loc[df["Marks"].idxmax()]
+
+print("Top Student:", top_student["Name"])
+print("Top Marks:", top_student["Marks"])
+
+df["Result"] = df["Marks"].apply(
+    lambda mark: "Pass" if mark >= 40 else "Fail"
+)
+print(df)
+def get_grade(mark):
+    if mark >= 90:
+        return "A"
+    elif mark >= 80:
+        return "B"
+    elif mark >= 70:
+        return "C"
+    elif mark >= 60:
+        return "D"
+    else:
+        return "F"
+
+df["Grade"] = df["Marks"].apply(get_grade)
+print(df)
+
+major_average = df.groupby("Major")["Marks"].mean()
+print(major_average)
+
+major_count = df.groupby("Major")["Name"].count()
+
+print(major_count)
+
+df = df.sort_values(
+    by="Marks",
+    ascending=False
+)
+print(df)
+df.to_csv("student.csv", index=False)
+print("Student Data Saved Successfully!")
+new_students = pd.DataFrame({ 
+    "Student ID": [107,108],
+    "Name": ["Mya Mya","Tin Tun"],
+    "Major": ["KE", "BIS"],
+    "Marks":[88,45]
+})
+df = pd.concat([df, new_students], ignore_index=True)
+print(df)
+high_marks = df[df["Marks"] >= 80]
+print(high_marks)
+
+pass_count = (df["Marks"] >= 40).sum()
+fail_count = (df["Marks"] < 40 ).sum()
+
+print("Pass Students:", pass_count)
+print("Fail Students:", fail_count)
+
+top_three = df.nlargest(3, "Marks")
+print(top_three)
+
+major_report = df.groupby("Major").agg(
+    Average_Marks = ("Marks", "mean"),
+    Student_Count=("Name","count")
+)
+print(major_report)
